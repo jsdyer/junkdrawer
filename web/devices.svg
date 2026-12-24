@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="phones" viewBox="0 0 80 64">
+  <g transform="rotate(12 40 32)"><rect x="22" y="3" width="36" height="58" rx="7" fill="#6cbdfa"/><rect x="27" y="9" width="26" height="40" rx="2" fill="#32466a"/><path d="M33 24l9-9m-7 19 12-12" stroke="#abebfb"/><circle cx="40" cy="55" r="2" fill="#fff"/></g>
+</symbol>
+<symbol id="computers" viewBox="0 0 80 64">
+  <path fill="#a17bc7" d="M12 8h56v37H12z"/><path fill="#7bdcdc" d="M17 13h46v26H17z"/><path stroke="#ecffef" d="m23 24 6-6m-4 14 13-13"/><path fill="#cbb0eb" d="M12 45h56l7 10-4 3H9l-4-3z"/><path d="M31 51h18"/>
+</symbol>
+<symbol id="tv" viewBox="0 0 80 64">
+  <path d="m24 3 12 15L52 3M19 53l-4 7m45-7 4 7"/><rect x="6" y="15" width="68" height="40" rx="6" fill="#ff9261"/><rect x="12" y="20" rx="6" width="42" height="29" fill="#92ebda"/><circle cx="64" cy="27" r="4" fill="#ffec9f"/><path d="M61 39h6m-6 5h6"/><path d="M19 33l6-6m-2 12 11-11" stroke="#fff"/>
+</symbol>
+<symbol id="gaming" viewBox="0 0 80 64">
+  <path d="M40 18Q35 6 45 7t9-5"/><path d="M21 17q-9 0-13 18L5 49q0 16 14 4l10-9h22l10 9q14 12 14-4l-3-14q-4-18-13-18Z" fill="#74debf"/><path d="M22 26v12m-6-6h12" stroke-width="5"/><circle cx="55" cy="34" r="3.5" fill="#fc755d"/><circle cx="63" cy="27" r="3.5" fill="#fdcb70"/><path d="M37 37h6"/>
+</symbol>
+<symbol id="printers" viewBox="0 0 80 64">
+  <path fill="#fff9cf" d="M19 4h42v21H19z"/><rect x="8" y="16" width="64" height="31" rx="6" fill="#87bbe9"/><path fill="#364767" d="M15 34h50v13H15z"/><path d="M17 24h5m5 0h1"/><path fill="#fffef2" d="M22 39h36l5 20H17Z"/><path stroke="#8883c5" d="M29 45h20m-18 6h16"/>
+</symbol>
+<symbol id="audio" viewBox="0 0 80 64">
+  <path d="M14 23V9h52v14M23 22 60 2"/><rect x="4" y="17" width="72" height="39" rx="5" fill="#f6ba60"/><circle cx="19" cy="39" r="10" fill="#64669b"/><circle cx="61" cy="39" r="10" fill="#64669b"/><circle cx="19" cy="39" r="4" fill="#ffcfaf"/><circle cx="61" cy="39" r="4" fill="#ffcfaf"/><path fill="#fff6d4" d="M33 36h14v10H33z"/><path d="M27 24h26"/>
+</symbol>
+<symbol id="landlines" viewBox="0 0 80 64">
+  <path d="M24 21h32l12 26v8H12v-8z" fill="#f5858c"/><path fill="#f26567" d="M7 17Q7 6 40 6t33 11v10H54l-2-8H28l-2 8H7z"/><path d="M5 23Q0 53 12 49"/><circle cx="40" cy="38" r="12" fill="#ffdfb2"/><circle cx="40" cy="38" r="5" fill="#fc7b60"/>
+</symbol>
+<symbol id="wearables" viewBox="0 0 80 64">
+  <g transform="rotate(-16 40 32)"><path fill="#a18ee0" d="M29 2h22v60H29z"/><rect x="19" y="12" width="42" height="40" rx="10" fill="#debdff"/><circle cx="40" cy="32" r="14" fill="#243255"/><path d="M40 22v11l7 3" stroke="#93f2de"/><path d="M64 26v5"/></g>
+</symbol>
+<symbol id="microwaves" viewBox="0 0 80 64">
+  <rect x="4" y="10" width="72" height="45" rx="5" fill="#99d7d4"/><path fill="#33445b" d="M11 17h40v31H11z"/><path stroke="#ffe9ad" d="M18 33q4-5 9 0t9 0 9 0m-27 7q4-5 9 0t9 0 9 0"/><path d="M59 20h9m-9 6h9"/><circle cx="64" cy="41" r="6" fill="#fff3d1"/>
+</symbol>
+<symbol id="appliances" viewBox="0 0 80 64">
+  <path d="M23 28V17Q14 4 36 4t13 13v11" fill="#e4a060"/><rect x="10" y="21" width="54" height="33" rx="10" fill="#ff925d"/><path d="M16 56h43m6-22h9m-52-4h16"/><circle cx="51" cy="42" r="5" fill="#fff3bc"/>
+</symbol>
+<symbol id="boxes" viewBox="0 0 80 64">
+  <path fill="#aca0d9" d="M5 34l13-15h43l13 15v15H5z"/><path d="M5 34h69M14 41h16"/><path stroke="#30a561" d="M59 41h4"/><g transform="rotate(16 59 31)"><rect x="48" y="5" width="16" height="53" rx="6" fill="#93b3d1"/><circle cx="56" cy="14" r="3" fill="#f65a5a"/><path d="M54 25h4m-4 6h4m-4 6h4m-4 6h4"/></g>
+</symbol>
+<symbol id="cfl" viewBox="0 0 80 64">
+  <path d="M32 43h16v14l-8 5-8-5z" fill="#8fcadc"/><path d="M27 32h26l-6 15H33z" fill="#ffb363"/><g fill="#fff6bb" transform="rotate(-12 40 22)"><rect x="24" y="6" width="32" height="10" rx="5"/><rect x="22" y="15" width="36" height="10" rx="5"/><rect x="24" y="24" width="32" height="10" rx="5"/></g><path d="M33 54l14-3M9 20h6m49 0h6M12 7l4 4M68 7l-4 4"/>
+</symbol>
+<symbol id="tubes" viewBox="0 0 80 64">
+  <g transform="rotate(-29 40 32)"><path d="M3 21h74M3 43h74"/><rect x="9" y="15" width="62" height="12" rx="3" fill="#fffbd9"/><rect x="9" y="37" width="62" height="12" rx="3" fill="#b1e8ed"/><path d="M16 16v10m48-10v10M16 38v10m48-10v10"/></g>
+</symbol>
+<symbol id="mercury" viewBox="0 0 80 64">
+  <use href="#cfl" x="-5" y="7" width="58" height="48"/><g transform="rotate(-60 55 32)"><rect x="26" y="27" width="58" height="11" fill="#cdf8f6" rx="3"/><path d="M32 28v9m46-9v9"/></g>
+</symbol>
+</svg>

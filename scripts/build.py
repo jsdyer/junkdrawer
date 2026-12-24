@@ -93,6 +93,20 @@ def render_page(page, tool, asset_prefix):
         page = page.replace(placeholder, markup if on_coolcode else "")
     if re.search(r"\{\{[A-Z_]+\}\}", page):
         raise ValueError("Unresolved template placeholder in web/index.html")
+    if slug == "junkdrawer":
+        data = json.loads((ROOT / "web/data/households.json").read_text(encoding="utf-8"))
+        years = data["years"]
+        dataset = {
+            "@type": "Dataset", "@id": data["source"], "url": data["source"],
+            "name": "Electronic waste",
+            "description": "Statistics Canada table 38-10-0154-01. Household shares for unwanted electronics and how households handled them.",
+            "creator": {"@type": "Organization", "name": "Statistics Canada"},
+            "temporalCoverage": f"{min(years)}/{max(years)}",
+            "datePublished": data["published"],
+            "license": "https://www.statcan.gc.ca/en/reference/licence",
+            "distribution": {"@type": "DataDownload", "encodingFormat": "application/zip", "contentUrl": data["archive"]},
+        }
+        return add_search_metadata(page, tool, category="ReferenceApplication", datasets=[dataset])
     return add_search_metadata(page, tool)
 
 

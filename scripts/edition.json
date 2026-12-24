@@ -1,0 +1,37 @@
+{
+  "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3810015401",
+  "zip": "https://www150.statcan.gc.ca/n1/tbl/csv/38100154-eng.zip",
+  "sha256": "2af9e2c255fd391b1df1c48d5864dae8e990ceb1a05dd258caa2b5213fb59a88",
+  "published": "2025-06-09",
+  "counts": {"2011": 3168, "2013": 3168, "2015": 3168, "2017": 3936, "2019": 4100, "2021": 4100, "2023": 7168},
+  "default": {"device": "phones", "action": "kept", "year": "2023", "place": "1"},
+  "rounds": 5,
+  "devices": [
+    ["phones", "Cellphones", "cellular phones", 7, "mobile cellphone smartphone"],
+    ["computers", "Computers", "computers", 3, "pc laptop desktop"],
+    ["tv", "TVs", "televisions", 5, "television"],
+    ["gaming", "Gaming", "electronic gaming equipment", 10, "video games console"],
+    ["printers", "Printers", "printers", 4, "printer"],
+    ["audio", "Audio & video", "audio visual equipment", 6, "stereo speakers"],
+    ["landlines", "Landlines", "landline telephones", 8, "telephone"],
+    ["wearables", "Wearables", "wearable electronics", 16, "watch"],
+    ["microwaves", "Microwave", "microwave ovens", 9, "microwave"],
+    ["appliances", "Small appliances", "small appliances", 17, "toaster"],
+    ["boxes", "Set-top boxes", "set-top boxes", 15, "cable receiver"],
+    ["cfl", "CFL bulbs", "compact fluorescent lights (CFLs)", 11, "bulbs"],
+    ["tubes", "Light tubes", "fluorescent tubes", 12, "lighting"],
+    ["mercury", "CFLs + tubes", "mercury-containing lights", 13, "fluorescent bulbs"]
+  ],
+  "actions": [
+    ["kept", "Still had them", "Still had unwanted {} at the time of interview", "still had them at the time of the interview"],
+    ["depot", "Depot or drop-off", "Took or sent unwanted {} to a depot or drop-off centre", "took or sent them to a depot or drop-off centre"],
+    ["donated", "Donated or gave away", "Donated or gave away unwanted {}", "donated or gave them away"],
+    ["garbage", "Garbage", "Put unwanted {} in the garbage", "put them in the garbage"],
+    ["retailer", "Supplier or retailer", "Returned unwanted {} to a supplier or retailer", "returned them to a supplier or retailer"],
+    ["resale", "Repaired or sold", "Repaired or sold unwanted {}", "repaired or sold them"],
+    ["repaired", "Repaired", "Repaired unwanted {}", "repaired them"],
+    ["sold", "Sold", "Sold unwanted {}", "sold them"],
+    ["other", "Something else", "Did something else with unwanted {}", "did something else with them"],
+    ["had", "Had some to dispose of", "Had unwanted {} to dispose of", "had unwanted {} to dispose of"]
+  ]
+}

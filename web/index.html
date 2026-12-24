@@ -1,39 +1,114 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="clay">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
+  <title>What Canadians do with unwanted electronics · CoolCode</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
   <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
+  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Code &amp; instructions</a></header>
   <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
+    <section class="hero" aria-label="About Junk Drawer">
+      <div>
+        <h1><svg aria-hidden="true" viewBox="0 0 220 147"><use href="./icon.svg#junkdrawer"/></svg>{{TITLE}}</h1>
+        <p class="intro">What happens to Canada’s unwanted electronics? Pick an item or guess the share.</p>
+        {{COMMITMENTS}}
       </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
+      <button type="button" id="play" hidden>▶︎ &nbsp; Play 5 rounds</button>
+    </section>
+
+    <p id="message" role="status">Opening the drawer…</p>
+    <div id="workspace" hidden>
+      <div class="filters" id="filters">
+        <label>Place<select id="place"></select></label>
+        <label>Survey year<select id="year"></select></label>
+        <label>What happened?<select id="action"></select></label>
+        <button id="link" type="button">Copy link</button>
+        <input id="manual" aria-label="Link to this result" readonly hidden>
+      </div>
+      <div class="workspace">
+        <section id="cabinet" aria-label="Pick an item">
+          <div id="devices"></div>
+          <div class="drawerFace"><span aria-hidden="true"></span></div>
+        </section>
+        <section class="card" id="card" aria-labelledby="heading" tabindex="-1">
+          <div class="eyebrow" id="context"></div>
+          <span id="gameItem" aria-hidden="true"></span>
+          <h2 id="heading"></h2>
+          <div id="question" hidden>
+            <p id="prompt"></p>
+            <label for="guess">Your guess <output id="guessValue" for="guess">50%</output></label>
+            <input type="range" id="guess" min="0" max="100" value="50">
+            <div class="scale"><span>0%</span><span>100%</span></div>
+            <button class="primary" id="reveal" type="button">Reveal answer</button>
+            <small>Start each round with 100 points. Lose one for each percentage point off.</small>
+          </div>
+          <div id="answer" aria-live="polite">
+            <div id="feedback" hidden></div>
+            <div class="stat">
+              <div>
+                <a id="big" href="#evidence"></a>
+                <p id="statement"></p>
+              </div>
+              <div class="matrix" id="matrix" aria-hidden="true"></div>
+            </div>
+            <p id="note"></p>
+            <p id="flag" hidden></p>
+            <div id="example"></div>
+            <details id="evidence">
+              <summary id="citation"></summary>
+              <div>
+                <strong id="measure"></strong>
+                <p id="record"></p>
+                <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3810015401">StatCan table</a> ·
+                <a href="https://www150.statcan.gc.ca/n1/tbl/csv/38100154-eng.zip">StatCan ZIP</a> · <a href="./data/38100154-eng-2025-06-09.zip">2025 copy</a> ·
+                <a id="permalink">This result</a>
+              </div>
+            </details>
+            <button id="next" class="primary" type="button" hidden></button>
+          </div>
+        </section>
+      </div>
+
+      <section id="compare" aria-labelledby="compare-title">
+        <div class="compareHead">
+          <h2 id="compare-title">Compare the numbers</h2>
+          <button type="button" id="download">↓ CSV</button>
+        </div>
+        <div class="tabs" role="group" aria-label="Compare by">
+          <button data-field="device" aria-pressed="true">Items</button>
+          <button data-field="action" aria-pressed="false">Actions</button>
+          <button data-field="year" aria-pressed="false">Years</button>
+          <button data-field="place" aria-pressed="false">Places</button>
+        </div>
+        <div class="compareHead">
+          <div><h3 id="chartTitle"></h3><p id="basis"></p></div>
+          <label id="searchBox"><span id="searchLabel">Find an item</span><input id="search" type="search"></label>
+        </div>
+        <p class="key">Choose a bar for its survey record. Each track runs from 0% to 100%.</p>
+        <div id="bars"></div>
+        <p id="count" role="status"></p>
+        <p class="key"><b>E</b> Use with caution &nbsp; <b>F</b> Too unreliable to publish &nbsp; <b>—</b> No source row.</p>
+      </section>
+    </div>
+
+    <section id="about">
+      <h2>Inside the numbers</h2>
+      <p id="worked">In Canada in 2023, 37% of households with unwanted cellphones to dispose of still had them at interview. The comparable figure for computers was 23%. See rows 21690 and 21650 in 38100154.csv, counting the header as row 1.</p>
+      <p>Each dot represents one percentage point. The survey counts households, so a family with three spare phones counts once. “Had some to dispose of” uses all households. Other answers use just the households with that type to dispose of.</p>
+      <p>Households could report several actions. “Repaired or sold” overlaps the individual answers. The combined lights group includes CFLs and fluorescent tubes. Avoid adding these shares. The survey does not tell us where people kept items or whether a depot recycled them.</p>
+      <p>Estimates cover seven survey years between 2011 and 2023. Some items and places appear only in later years. City names refer to metropolitan areas. Small differences may reflect survey uncertainty.</p>
+      <p>Adapted from Statistics Canada, Households and the Environment Survey, <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3810015401">Table 38-10-0154-01</a>. Released June 9, 2025. The <a href="https://www150.statcan.gc.ca/n1/tbl/csv/38100154-eng.zip">English ZIP</a> includes the data and notes used here. <a href="https://www.statcan.gc.ca/en/reference/licence">Statistics Canada Open Licence</a>. The <a href="./data/38100154-eng-2025-06-09.zip">archived ZIP</a> preserves these exact row numbers. CoolCode prepared this edition on December 24, 2026.</p>
+      <noscript>Enable JavaScript to open the interactive drawer.</noscript>
     </section>
     <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
+    <aside aria-label="Privacy"><strong>In this tab.</strong> Games and searches stay in memory. The link includes the selected item, action, year and place. CoolCode measures visits separately.</aside>
   </main>
   <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
 </body>

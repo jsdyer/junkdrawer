@@ -1,16 +1,30 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "junkdrawer",
+  "title": "Junk Drawer",
+  "description": "Open a drawer of unwanted electronics. Guess what Canadian households still had, dropped off, donated or sold, then compare survey years and places.",
+  "category": "explorers",
+  "tags": [
+    "Canada",
+    "households",
+    "environment",
+    "e-waste",
+    "recycling",
+    "disposal",
+    "reuse",
+    "donation",
+    "cellphones",
+    "computers",
+    "electronics",
+    "Statistics Canada",
+    "game"
+  ],
+  "icon": "package-search",
+  "url": "/junkdrawer/",
+  "source": "https://github.com/jsdyer/junkdrawer",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Statistics Canada’s Households and the Environment Survey covers unwanted electronics from 2011 to 2023."
   }
 }
