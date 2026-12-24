@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import os
 import shutil
 import tempfile
 import threading
@@ -20,10 +21,46 @@ def check(page, url, out):
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.goto(url)
-    page.locator('#devices').wait_for()
+    page.locator('#rivals').wait_for()
     for view, w, h in [('desktop', 1330, 960), ('mobile', 390, 844)]:
         page.set_viewport_size({'width': w, 'height': h})
         page.goto(url)
+        page.reload()
+        page.locator('#rivals').wait_for()
+        rivals = page.locator('.rival')
+        assert rivals.count() == 2
+        assert rivals.last.bounding_box()['y'] < h
+        assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+        page.screenshot(path=out / (view + '-challenge.png'))
+        rivals.last.press('Enter')
+        assert page.locator('.pairAmount').all_inner_texts() == ['33%', '67%']
+        assert '34 percentage points' in page.locator('#verdict').inner_text()
+        assert page.locator('#points').inner_text() == '1/1 correct'
+        assert page.url.endswith('&vs=tv&view=compare')
+        assert page.locator('.pairRow').count() == 7
+        rivals.last.click()
+        assert '21664' in page.locator('#record').inner_text()
+        assert page.locator('#evidence').get_attribute('open') is not None
+        page.locator('#matchMode').click()
+        page.locator('#custom').click()
+        page.locator('#byAction').click()
+        assert page.locator('.pairRow').count() == 10
+        assert page.url.endswith('&by=action')
+        page.reload()
+        page.locator('#profile').wait_for()
+        with page.expect_download() as download:
+            page.locator('#pairDownload').click()
+        exported = Path(download.value.path()).read_text()
+        assert len(exported.splitlines()) == 21 and '21684' in exported and '21664' in exported
+        page.locator('#pairAction').select_option('sold')
+        page.locator('#first').select_option('cfl')
+        assert '—' in page.locator('#pairSummary').inner_text()
+        assert page.locator('#challengeLink').is_hidden()
+        page.locator('#nearby').click()
+        assert page.locator('#nearby').is_hidden()
+        page.locator('#again').click()
+        assert page.locator('#profile').is_hidden()
+        assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
         page.goto(url + '#device=phones&action=kept&year=2023&place=1')
         page.locator('#big').wait_for()
         assert page.locator('#big').inner_text() == '37%'
@@ -80,7 +117,7 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'))
                 page = browser.new_page(reduced_motion='reduce')
                 check(page, f'http://127.0.0.1:{server.server_port}/junkdrawer/', screenshots)
                 browser.close()

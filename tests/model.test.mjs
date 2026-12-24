@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { indexTable, hashOf, score, toCsv } from '../web/model.mjs'
+import { indexTable, hashOf, pairHash, pairModel, score, toCsv } from '../web/model.mjs'
 
 const data = JSON.parse(readFileSync(new URL('../web/data/households.json', import.meta.url)))
 const { parse, lookup, compare, deal } = indexTable(data)
@@ -67,4 +67,60 @@ test('game uses different devices, sound observations and distance in points', (
   assert.equal(score(0,100),0)
   assert.equal(score(35,37),98)
   assert.throws(()=>score(50,null),RangeError)
+})
+
+const config = JSON.parse(readFileSync(new URL('../web/pairs.json', import.meta.url)))
+const pairs = pairModel(indexTable(data),config)
+const first = config.first
+
+test('a challenge, its reveal and the two item links each have distinct destinations', () => {
+  const hash = '#device=phones&action=depot&year=2023&place=1&vs=tv'
+  assert.equal(pairHash(first),hash)
+  assert.deepEqual(pairs.read(hash).pair,first)
+  assert.equal(pairs.read(hash).reveal,false)
+  assert.equal(pairs.read(hashOf(first)),null)
+  assert.equal(pairs.read(hashOf(first)+'&vs=phones').invalid,true)
+  assert.equal(pairs.read(hashOf(first)+'&vs=%3Cbad%3E').invalid,true)
+  const revealed = pairHash(first,true,'action')
+  assert.equal(revealed,hash+'&view=compare&by=action')
+  assert.deepEqual(pairs.read(revealed),{pair:first,reveal:true,field:'action'})
+  const rows = pairs.pairRows(first)
+  assert.deepEqual(rows.map(r=>[r.percent,r.line]),[[33,21684],[67,21664]])
+  assert.equal(pairs.gap(rows),34)
+  const years = pairs.sequence(first,'year')
+  assert.deepEqual(years.map(r=>r.label),data.years)
+  assert.deepEqual(years.at(-1).values.map(r=>r.percent),[25,50])
+  const actions = pairs.sequence(first,'action')
+  assert.equal(actions.length,data.actions.length)
+  assert.deepEqual(actions.at(-1).values.map(r=>r.base),['all households','all households'])
+})
+
+test('incomplete, overlapping and flagged pairs remain available for exploration only', () => {
+  for (const patch of [
+    {device:'cfl',action:'sold'}, {device:'computers',year:'2011',action:'resale'},
+    {action:'repaired'}, {device:'mercury',vs:'cfl'}, {action:'had'}
+  ]) {
+    const pair = {...first,...patch}
+    assert.equal(pairs.canPlay(pair),false)
+    assert.equal(pairs.read(pairHash(pair)).reveal,true)
+  }
+  const missing = {...first,device:'cfl',action:'sold'}
+  assert.equal(pairs.gap(pairs.pairRows(missing)),null)
+  const alternative = pairs.alternative(missing)
+  assert.deepEqual(pairs.pairRows(alternative).map(r=>[r.device,r.flag]),[['cfl',''],['tv','']])
+  const extended = pairModel(indexTable(data),{...config,minimumGap:35})
+  assert.equal(extended.canPlay(first),false)
+})
+
+test('national questions rotate items and actions, never scoring a suppressed cell', () => {
+  let current = first
+  for (let i=1; i<51; i++) {
+    const pair = pairs.next(current,()=>i/51)
+    assert.equal(pair.place,'1')
+    assert.equal(pairs.canPlay(pair),true)
+    assert.ok(pairs.gap(pairs.pairRows(pair)) >= config.minimumGap)
+    assert.notEqual(pair.action,current.action)
+    assert.equal(new Set([pair.device,pair.vs,current.device,current.vs]).size,4)
+    current = pair
+  }
 })

@@ -1,7 +1,7 @@
 {
   "id": "junkdrawer",
   "title": "Junk Drawer",
-  "description": "Open a drawer of unwanted electronics. Guess what Canadian households still had, dropped off, donated or sold, then compare survey years and places.",
+  "description": "TVs or cellphones? Guess which had the higher drop-off rate, then compare how Canadians handled unwanted electronics by item, year and place.",
   "category": "explorers",
   "tags": [
     "Canada",
@@ -16,7 +16,10 @@
     "computers",
     "electronics",
     "Statistics Canada",
-    "game"
+    "game",
+    "drop-off",
+    "televisions",
+    "household survey"
   ],
   "icon": "package-search",
   "url": "/junkdrawer/",

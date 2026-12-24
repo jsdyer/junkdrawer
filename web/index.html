@@ -17,14 +17,67 @@
     <section class="hero" aria-label="About Junk Drawer">
       <div>
         <h1><svg aria-hidden="true" viewBox="0 0 220 147"><use href="./icon.svg#junkdrawer"/></svg>{{TITLE}}</h1>
-        <p class="intro">What happens to Canada’s unwanted electronics? Pick an item or guess the share.</p>
+        <p class="intro">What happens to Canada’s unwanted electronics?</p>
         {{COMMITMENTS}}
       </div>
-      <button type="button" id="play" hidden>▶︎ &nbsp; Play 5 rounds</button>
     </section>
 
     <p id="message" role="status">Opening the drawer…</p>
     <div id="workspace" hidden>
+      <div id="modes" role="group" aria-label="Ways to explore the survey">
+        <button type="button" id="matchMode">Head to head</button>
+        <button type="button" id="drawerMode">Open drawer</button>
+        <button type="button" id="play">Guess %</button>
+      </div>
+      <section id="match" hidden aria-labelledby="challenge">
+        <div class="matchCard">
+          <div class="matchTop">
+            <p id="pairContext" class="eyebrow"></p>
+            <p id="points" hidden></p>
+          </div>
+          <h2 id="challenge" tabindex="-1"></h2>
+          <p id="denominator"></p>
+          <div id="rivals"></div>
+          <div id="verdict" role="status"></div>
+          <div class="matchButtons">
+            <button type="button" id="another">New pair ↻</button>
+            <button type="button" id="custom">Compare items</button>
+            <button type="button" id="challengeLink">Copy challenge</button>
+          </div>
+          <div id="proof" hidden></div>
+          <small id="instructions">Pick one to see both percentages and the survey records.</small>
+        </div>
+        <section id="profile" hidden aria-labelledby="profileTitle">
+          <div class="compareHead">
+            <h2 id="profileTitle" tabindex="-1">Compare two items</h2>
+            <button type="button" id="pairLink">Copy comparison</button>
+          </div>
+          <div class="pickers">
+            <label>First item<select id="first"></select></label>
+            <label>Second item<select id="second"></select></label>
+            <label>Place<select id="pairPlace"></select></label>
+            <label>Year<select id="pairYear"></select></label>
+            <label>What happened?<select id="pairAction"></select></label>
+          </div>
+          <p id="pairSummary"></p>
+          <button type="button" id="nearby" hidden></button>
+          <div class="tabs" role="group" aria-label="Compare both items by">
+            <button id="byYear" type="button" aria-pressed="true">Years</button>
+            <button id="byAction" type="button" aria-pressed="false">Actions</button>
+          </div>
+          <h3 id="seriesTitle"></h3>
+          <p id="seriesBase"></p>
+          <div id="pairChart"></div>
+          <p class="key">Each bar runs from 0 to 100%. Select a year or action to compare it above. <b>E</b> Use with caution · <b>F</b> Too unreliable to publish · <b>—</b> No row.</p>
+          <div class="matchButtons">
+            <button type="button" id="pairDownload">↓ Pair CSV</button>
+            <button type="button" id="again">New pair ↻</button>
+          </div>
+        </section>
+        <input id="fallback" aria-label="Copy this link" readonly hidden>
+      </section>
+      <div id="archive">
+
       <div class="filters" id="filters">
         <label>Place<select id="place"></select></label>
         <label>Survey year<select id="year"></select></label>
@@ -61,6 +114,7 @@
             <p id="note"></p>
             <p id="flag" hidden></p>
             <div id="example"></div>
+            <button type="button" id="pairThis">Compare two items →</button>
             <details id="evidence">
               <summary id="citation"></summary>
               <div>
@@ -96,10 +150,12 @@
         <p id="count" role="status"></p>
         <p class="key"><b>E</b> Use with caution &nbsp; <b>F</b> Too unreliable to publish &nbsp; <b>—</b> No source row.</p>
       </section>
+      </div>
     </div>
 
     <section id="about">
       <h2>Inside the numbers</h2>
+      <p>Head to head compares published percentages. A gap of 10 percentage points means 30% versus 20%, for example. The gap alone cannot tell us if the difference is statistically significant. Random pairs use Canadian figures at least ten points apart with no caution flags. Each correct pick earns a point.</p>
       <p id="worked">In Canada in 2023, 37% of households with unwanted cellphones to dispose of still had them at interview. The comparable figure for computers was 23%. See rows 21690 and 21650 in 38100154.csv, counting the header as row 1.</p>
       <p>Each dot represents one percentage point. The survey counts households, so a family with three spare phones counts once. “Had some to dispose of” uses all households. Other answers use just the households with that type to dispose of.</p>
       <p>Households could report several actions. “Repaired or sold” overlaps the individual answers. The combined lights group includes CFLs and fluorescent tubes. Avoid adding these shares. The survey does not tell us where people kept items or whether a depot recycled them.</p>
@@ -108,7 +164,7 @@
       <noscript>Enable JavaScript to open the interactive drawer.</noscript>
     </section>
     <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>In this tab.</strong> Games and searches stay in memory. The link includes the selected item, action, year and place. CoolCode measures visits separately.</aside>
+    <aside aria-label="Privacy"><strong>In this tab.</strong> Games and searches stay in memory. Links include your survey selections. Challenge links leave out your guess and score. CoolCode measures visits separately.</aside>
   </main>
   <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
 </body>

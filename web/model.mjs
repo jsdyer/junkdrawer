@@ -87,3 +87,84 @@ export function toCsv(rows, data, baseUrl) {
   return lines.map(line => line.map(x => '"' + String(x ?? '').replaceAll('"','""') + '"')
     .join(',')).join('\r\n') + '\r\n'
 }
+
+export function pairHash(pair, reveal = false, field = 'year') {
+  return hashOf(pair) + '&vs=' + encodeURIComponent(pair.vs) + (reveal ? '&view=compare' : '') +
+    (reveal && field === 'action' ? '&by=action' : '')
+}
+
+export function pairModel(table, config) {
+  const {choices, parse, lookup} = table
+  const isDevice = id => choices.device.some(item => item.id === id)
+  function pairRows(pair) {
+    return [pair.device,pair.vs].map(device => lookup({...pair,device}))
+  }
+  function gap([a,b]) {
+    return a.percent === null || b.percent === null ? null : Math.abs(a.percent-b.percent)
+  }
+  function canPlay(pair) {
+    const rows = pairRows(pair)
+    return pair.device !== pair.vs && ![pair.device,pair.vs].includes('mercury') &&
+      !!config.questions[pair.action] &&
+      rows.every(r => !r.flag) && gap(rows) >= config.minimumGap && gap(rows) > 0
+  }
+  function read(hash) {
+    if (!hash || hash === '#match') return {pair:{...config.first}, reveal:false}
+    const params = new URLSearchParams(hash.slice(1))
+    if (!params.has('vs')) return null
+    const {state, invalid} = parse(hash)
+    const vs = params.get('vs')
+    if (invalid || !isDevice(vs) || vs === state.device) {
+      return {pair:{...config.first}, reveal:false, invalid:true}
+    }
+    const pair = {...state,vs}
+    return {pair,reveal:params.get('view') === 'compare' || !canPlay(pair),
+      field:params.get('by') === 'action' ? 'action' : 'year'}
+  }
+  function sequence(pair, field) {
+    return choices[field].map(({id,label})=> {
+      const row = {...pair,[field]:id}
+      return {row,label,values:pairRows(row)}
+    })
+  }
+  // Preserve both item choices when a particular cell is unavailable.
+  function alternative(pair) {
+    for (const place of new Set([pair.place,config.first.place])) {
+      for (const action of new Set([pair.action, ...choices.action.map(a=>a.id)])) {
+        for (const year of new Set([pair.year, ...choices.year.map(y=>y.id)])) {
+          const trial = {...pair,place,action,year}
+          if (pairRows(trial).every(row=>!row.flag)) return trial
+        }
+      }
+    }
+    return null
+  }
+  // Limit scored draws to national observations with distinct, unflagged values.
+  // A combined category and its component items never compete in a draw.
+  let candidates
+  function next(current, random=Math.random) {
+    if (!candidates) {
+      candidates = []
+      for (const year of choices.year) {
+        for (const action of choices.action.filter(a => config.questions[a.id])) {
+          const set = choices.device.filter(d=>d.id !== 'mercury').map(({id:device})=>
+            lookup({device,action:action.id,year:year.id,place:config.first.place})).filter(row=>!row.flag)
+          set.forEach((a,i)=>{
+            for (const b of set.slice(i+1)) {
+              if (gap([a,b]) < config.minimumGap || !gap([a,b])) continue
+              candidates.push({device:a.device,vs:b.device,action:a.action,year:a.year,place:a.place})
+            }
+          })
+        }
+      }
+    }
+    const fresh = candidates.filter(p => ![current.device,current.vs].includes(p.device)
+      && ![current.device,current.vs].includes(p.vs) && p.action !== current.action)
+    const options = fresh.length ? fresh : candidates
+    if (!options.length) return {...config.first}
+    const picked = {...options[Math.floor(random()*options.length)]}
+    if (random() < .5) [picked.device,picked.vs] = [picked.vs,picked.device]
+    return picked
+  }
+  return {read, pairRows, gap, canPlay, sequence, next, alternative}
+}

@@ -1,0 +1,13 @@
+{
+  "first": {"device":"phones", "vs":"tv", "action":"depot", "year":"2023", "place":"1"},
+  "minimumGap": 10,
+  "questions": {
+    "depot": "Which had the higher drop-off rate?",
+    "kept": "Which did a larger share still have?",
+    "garbage": "Which had the higher garbage disposal rate?",
+    "donated": "Which had the higher donation or giveaway rate?",
+    "retailer": "Which had the higher return rate to a supplier or retailer?",
+    "resale": "Which had the higher repair or resale rate?",
+    "sold": "Which had the higher sale rate?"
+  }
+}
